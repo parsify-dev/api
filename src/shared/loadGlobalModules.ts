@@ -27,7 +27,7 @@ export function loadGlobalModules() {
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      envFilePath: ['.env.development', '.env.production'],
+      envFilePath: ['.env.production', '.env.development'],
       validationSchema,
     }),
     TypeOrmModule.forRootAsync({
