@@ -4,6 +4,21 @@ services:
     runtime: docker
     region: frankfurt
     healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: parsify-db
+          property: connectionString
+      - key: DISK_THRESHOLD_PERCENT
+        value: 0.8
+      - key: MEMORY_THRESHOLD_MB
+        value: 250
+      - key: LEMON_SQUEEZY_SIGNING_SECRET
+        sync: false
+      - key: LEMON_SQUEEZY_API_KEY
+        sync: false
+      - key: POSTMARK_SERVER_TOKEN
+        sync: false
  
 databases:
   - name: parsify-db
