@@ -1,16 +1,15 @@
 FROM node:lts-alpine
-
 USER node
 
 WORKDIR /usr/src/app
 
-COPY package.json pnpm-lock.yaml ./
+COPY --chown=node:node package.json pnpm-lock.yaml ./
 
 RUN corepack enable && \
 		corepack prepare pnpm@latest --activate && \
 		pnpm i --frozen-lockfile
 
-COPY . .
+COPY --chown=node:node . .
 
 RUN pnpm build
 
