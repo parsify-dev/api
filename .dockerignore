@@ -1,5 +1,6 @@
 Dockerfile
 .dockerignore
+.env.development
 node_modules
 coverage
 dist
