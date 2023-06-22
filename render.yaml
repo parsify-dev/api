@@ -1,10 +1,8 @@
 services:
   - type: web
-    name: webdis
+    name: parsify-api
     runtime: docker
-    repo: https://github.com/parsify-dev/api.git
     region: frankfurt
-    branch: main
     healthCheckPath: /api/health
  
 databases:
