@@ -10,7 +10,7 @@ services:
           name: parsify-db
           property: connectionString
       - key: DISK_THRESHOLD_PERCENT
-        value: 0.8
+        value: 0.95
       - key: MEMORY_THRESHOLD_MB
         value: 250
       - key: LEMON_SQUEEZY_SIGNING_SECRET
