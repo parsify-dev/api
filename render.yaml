@@ -22,4 +22,5 @@ services:
  
 databases:
   - name: parsify-db
+    region: frankfurt
     ipAllowList: []
