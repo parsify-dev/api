@@ -23,6 +23,8 @@ services:
         value: parsify-datadog-agent
       - key: DD_ENV
         value: prod
+      - key: DD_TAGS
+        - value: git.commit.sha:@${RENDER_GIT_COMMIT},git.repository_url:github.com/@${RENDER_GIT_REPO_SLUG}
   - type: pserv
     name: parsify-datadog-agent
     runtime: docker
