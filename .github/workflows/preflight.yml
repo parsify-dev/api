@@ -1,3 +1,5 @@
+name: Preflight
+
 on:
   - push
   - pull_request
