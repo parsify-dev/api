@@ -2,7 +2,7 @@
 
 > Central application programming interface used by Parsify
 
-![License](https://img.shields.io/github/license/parsify-dev/api) [![Coverage Status](https://coveralls.io/repos/github/parsify-dev/api/badge.svg)](https://coveralls.io/github/parsify-dev/api)
+![CI](https://github.com/parsify-dev/api/actions/workflows/preflight.yml/badge.svg) [![Coverage Status](https://coveralls.io/repos/github/parsify-dev/api/badge.svg)](https://coveralls.io/github/parsify-dev/api) ![License](https://img.shields.io/github/license/parsify-dev/api)
 
 ## Description
 
