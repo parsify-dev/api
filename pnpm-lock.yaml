@@ -61,15 +61,9 @@ dependencies:
   nestjs-ddtrace:
     specifier: ^3.0.2
     version: 3.0.2(@nestjs/common@10.0.2)(@nestjs/core@10.0.2)(dd-trace@4.2.0)
-  nestjs-pino:
-    specifier: ^3.3.0
-    version: 3.3.0(@nestjs/common@10.0.2)(pino-http@8.3.3)
   pg:
     specifier: ^8.11.0
     version: 8.11.0
-  pino-http:
-    specifier: ^8.3.3
-    version: 8.3.3
   postmark:
     specifier: ^3.0.18
     version: 3.0.18
@@ -3968,18 +3962,6 @@ packages:
       dd-trace: 4.2.0
     dev: false
 
-  /nestjs-pino@3.3.0(@nestjs/common@10.0.2)(pino-http@8.3.3):
-    resolution: {integrity: sha512-FVMbzz0wi7YKqtrifnAjcQejGmhIfxXY2q+jdW1bK7RxN9640UJ7pDeQa/FOQMSu1Ud0L0/eqI3Ha9NejJxIjQ==}
-    engines: {node: '>= 14'}
-    requiresBuild: true
-    peerDependencies:
-      '@nestjs/common': ^8.0.0 || ^9.0.0 || ^10.0.0
-      pino-http: ^6.4.0 || ^7.0.0 || ^8.0.0
-    dependencies:
-      '@nestjs/common': 10.0.2(class-transformer@0.5.1)(class-validator@0.14.0)(reflect-metadata@0.1.13)(rxjs@7.8.1)
-      pino-http: 8.3.3
-    dev: false
-
   /node-abort-controller@3.1.1:
     resolution: {integrity: sha512-AGK2yQKIjRuqnc6VkX2Xj5d+QW8xZ87pa1UK6yA6ouUyuxfHuMP6umE5QK7UmTeOAymo+Zx1Fxiuw9rVx8taHQ==}
 
@@ -4337,15 +4319,6 @@ packages:
     dependencies:
       readable-stream: 4.4.0
       split2: 4.2.0
-    dev: false
-
-  /pino-http@8.3.3:
-    resolution: {integrity: sha512-p4umsNIXXVu95HD2C8wie/vXH7db5iGRpc+yj1/ZQ3sRtTQLXNjoS6Be5+eI+rQbqCRxen/7k/KSN+qiZubGDw==}
-    dependencies:
-      get-caller-file: 2.0.5
-      pino: 8.14.1
-      pino-std-serializers: 6.2.1
-      process-warning: 2.2.0
     dev: false
 
   /pino-std-serializers@6.2.1:
