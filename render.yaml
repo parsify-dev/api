@@ -21,8 +21,8 @@ services:
         sync: false
       - key: DD_AGENT_HOST
         value: parsify-datadog-agent
-      - key: DD_DOGSTATSD_URL
-        value: udp://parsify-datadog-agent:8125
+      - key: DD_ENV
+        value: prod
   - type: pserv
     name: parsify-datadog-agent
     runtime: docker
