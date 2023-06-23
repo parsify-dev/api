@@ -19,6 +19,13 @@ services:
         sync: false
       - key: POSTMARK_SERVER_TOKEN
         sync: false
+  - type: pserv
+    name: parsify-datadog-agent
+    runtime: docker
+    repo: https://github.com/render-examples/datadog-agent
+    envVars:
+    - key: DD_API_KEY
+      sync: false
  
 databases:
   - name: parsify-db
