@@ -19,8 +19,8 @@ services:
         sync: false
       - key: POSTMARK_SERVER_TOKEN
         sync: false
-      - key: DD_TRACE_AGENT_URL
-        value: https://parsify-datadog-agent:8126
+      - key: DD_AGENT_HOST
+        value: parsify-datadog-agent
       - key: DD_DOGSTATSD_URL
         value: udp://parsify-datadog-agent:8125
   - type: pserv
