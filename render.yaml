@@ -22,6 +22,7 @@ services:
   - type: pserv
     name: parsify-datadog-agent
     runtime: docker
+    region: frankfurt
     repo: https://github.com/render-examples/datadog-agent
     envVars:
     - key: DD_API_KEY
