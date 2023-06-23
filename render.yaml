@@ -19,6 +19,10 @@ services:
         sync: false
       - key: POSTMARK_SERVER_TOKEN
         sync: false
+      - key: DD_TRACE_AGENT_URL
+        value: parsify-datadog-agent:8126
+      - key: DD_DOGSTATSD_URL
+        value: parsify-datadog-agent:8125
   - type: pserv
     name: parsify-datadog-agent
     runtime: docker
