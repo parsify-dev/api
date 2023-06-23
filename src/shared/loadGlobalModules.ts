@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DatadogTraceModule } from 'nestjs-ddtrace';
+import { WinstonModule } from 'nest-winston';
 import * as Joi from 'joi';
 
 const DECIMAL_RANGE_0_TO_1_REGEXP = /^(?:0*(?:\.\d+)?|1(\.0*)?)$/;
@@ -31,6 +32,7 @@ export function loadGlobalModules() {
       envFilePath: ['.env.production', '.env.development'],
       validationSchema,
     }),
+    WinstonModule.forRoot({}),
     DatadogTraceModule.forRoot(),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
