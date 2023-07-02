@@ -48,7 +48,7 @@ We rely on a few third-party services too:
 - [LemonSqueezy](https://www.lemonsqueezy.com/) — for handling purchases;
 - [Postmark](https://postmarkapp.com/) — for sending emails;
 
-¹Unfortunately, due to the fact that [Fly's official Terraform provider]() does not yet support all the platform features, some of the parts are being managed via [Fly CLI](https://fly.io/docs/flyctl/). Take a look at the files inside the `./infrastructure/production` directory and read through the commented parts for more details. Once the missing features land in the provider, we will migrate everything to Terraform.
+¹Unfortunately, due to the fact that [Fly's official Terraform provider]() does not yet support all the platform features, some of the parts are being managed via [Fly CLI](https://fly.io/docs/flyctl/). Take a look at the files inside the `./infrastructure/production` directory and read through the commented parts for more details. Once the missing features land in the provider, we will migrate everything to Terraform.\
 ²See https://fly.io/docs/postgres/getting-started/what-you-should-know/.
 
 ## License
