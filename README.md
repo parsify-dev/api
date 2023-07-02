@@ -42,7 +42,7 @@ Most of the parts are deployed as [Docker](https://www.docker.com/) images for m
 
 We currently operate one, semi-managed² PostgreSQL database — it is not exposed to the internet.
 
-As for the supporting services, we currently self-host our [Umami Analytics](https://umami.is/) instance, as well as [Uptime Kuma](https://uptime.kuma.pet/) — a monitoring tool. We also utilize [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/) for metrics collection and visualization; these tools are [managed by Fly itself](https://fly.io/docs/reference/metrics/).
+As for the supporting services, we currently self-host our [Umami Analytics](https://umami.is/) instance, as well as [Uptime Kuma](https://uptime.kuma.pet/) — a monitoring tool (publicly available at https://parsifystatus.com). We also utilize [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/) for metrics collection and visualization; these tools are [managed by Fly itself](https://fly.io/docs/reference/metrics/).
 
 We rely on a few third-party services too:
 - [LemonSqueezy](https://www.lemonsqueezy.com/) — for handling purchases;
