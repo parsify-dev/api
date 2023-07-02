@@ -28,7 +28,7 @@ This project is written fully in [TypeScript](https://www.typescriptlang.org/).
 | [Nest.js](https://nestjs.com/)                       | Base framework used to build the whole API.                                                                       |
 | [Fastify](https://fastify.dev/)                      | High-performance web server, running underneath Nest through an adapter.                                          |
 | [TypeORM](https://typeorm.io/)                       | Mature Object Relational Mapper (ORM) with first-class TypeScript support, used to communicate with the database. |
-|                                                      |                                                                                                                   |
+| ‎                                                     | ‎                                                                                                                  |
 | [SWC](https://docs.nestjs.com/recipes/swc)           | Alternative, faster compiler.                                                                                     |
 | [Vitest](https://docs.nestjs.com/recipes/swc#vitest) | Fast unit test framework, powered by [Vite](https://vitejs.dev/).                                                 |
 
