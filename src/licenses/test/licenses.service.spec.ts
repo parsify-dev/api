@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { loadGlobalModules } from '../../shared/loadGlobalModules';
+import { loadGlobalModules } from '../../shared/load-global-modules';
 import { LicensesService } from '../licenses.service';
 import { License } from '../entities/license.entity';
 import { getRepositoryToken } from '@nestjs/typeorm';
@@ -8,7 +8,7 @@ const EXAMPLE_DATE = new Date('2020-12-29 15:16');
 const EXAMPLE_LICENSE: License = {
   key: 'abc',
   email: 'example@example.com',
-  isStudentDiscount: false,
+  wasDiscounted: false,
   dateOfPurchase: EXAMPLE_DATE,
   country: 'PL',
 };

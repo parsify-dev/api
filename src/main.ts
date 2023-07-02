@@ -1,5 +1,3 @@
-import './shared/tracing';
-
 import { NestFactory } from '@nestjs/core';
 import {
   FastifyAdapter,
@@ -7,8 +5,8 @@ import {
 } from '@nestjs/platform-fastify';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import helmet from '@fastify/helmet';
+import metricsPlugin from 'fastify-metrics';
 import { join } from 'path';
 
 export async function bootstrap() {
@@ -20,8 +18,6 @@ export async function bootstrap() {
     },
   );
 
-  app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
-
   app.setGlobalPrefix('api');
 
   app.useGlobalPipes(new ValidationPipe());
@@ -29,6 +25,7 @@ export async function bootstrap() {
 
   app.enableShutdownHooks();
 
+  await app.register(metricsPlugin);
   await app.register(helmet);
 
   await app.listen(3000, '0.0.0.0');

@@ -9,7 +9,7 @@ export class License {
   email: string;
 
   @Column({ default: false })
-  isStudentDiscount: boolean;
+  wasDiscounted: boolean;
 
   @Column()
   dateOfPurchase: Date;

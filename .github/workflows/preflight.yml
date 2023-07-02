@@ -44,8 +44,13 @@ jobs:
       - name: Lint and format
         run: pnpm lint && pnpm format
 
-      - name: Start containers
-        run: docker-compose -f "docker-compose.yml" up -d --build
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      - name: Initialize development infrastructure
+        run: |
+          terraform -chdir=infrastructure/development init
+          terraform -chdir=infrastructure/development apply -auto-approve
 
       - name: Unit and integration tests
         run: pnpm test:cov
@@ -56,6 +61,6 @@ jobs:
       - name: E2E tests
         run: pnpm test:e2e
 
-      - name: Stop containers
+      - name: Destroy development infrastructure
         if: always()
-        run: docker-compose -f "docker-compose.yml" down
+        run: terraform -chdir=infrastructure/development destroy -auto-approve

@@ -1,7 +1,7 @@
 import { SpyInstance } from 'vitest';
 
 import { Test, TestingModule } from '@nestjs/testing';
-import { loadGlobalModules } from '../../shared/loadGlobalModules';
+import { loadGlobalModules } from '../../shared/load-global-modules';
 import { LicensesService } from '../licenses.service';
 import { License } from '../entities/license.entity';
 import { HttpService } from '@nestjs/axios';
@@ -139,7 +139,7 @@ describe('LicensesController', () => {
       country: 'PL',
       dateOfPurchase: EXAMPLE_DATE,
       email: 'example@example.com',
-      isStudentDiscount: false,
+      wasDiscounted: false,
       key: 'abc',
     });
   });
@@ -156,7 +156,7 @@ describe('LicensesController', () => {
       country: 'PL',
       dateOfPurchase: EXAMPLE_DATE,
       email: 'example@example.com',
-      isStudentDiscount: true,
+      wasDiscounted: true,
       key: 'abc',
     });
   });

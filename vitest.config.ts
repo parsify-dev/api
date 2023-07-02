@@ -6,7 +6,7 @@ export default defineConfig({
     globals: true,
     root: './',
     coverage: {
-      reporter: ['lcov'],
+      reporter: ['text', 'lcov'],
     },
   },
   plugins: [

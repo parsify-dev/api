@@ -86,7 +86,7 @@ export class LicensesController {
       key: attributes.key,
       email: attributes.user_email,
       dateOfPurchase: attributes.created_at,
-      isStudentDiscount: sub_total < 3000,
+      wasDiscounted: sub_total < 3000,
       country,
     });
 

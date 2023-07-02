@@ -2,11 +2,10 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DatadogTraceModule } from 'nestjs-ddtrace';
-import { WinstonModule } from 'nest-winston';
 import * as Joi from 'joi';
 
 const DECIMAL_RANGE_0_TO_1_REGEXP = /^(?:0*(?:\.\d+)?|1(\.0*)?)$/;
+const DEFAULT_CACHE_TTL_MS = 1000 * 60; // 1 minute
 
 const validationSchema = Joi.object({
   NODE_ENV: Joi.string()
@@ -22,6 +21,8 @@ const validationSchema = Joi.object({
   LEMON_SQUEEZY_API_KEY: Joi.string().required(),
 
   POSTMARK_SERVER_TOKEN: Joi.string().required(),
+
+  OPEN_EXCHANGE_RATES_API_KEY: Joi.string().required(),
 });
 
 export function loadGlobalModules() {
@@ -32,8 +33,6 @@ export function loadGlobalModules() {
       envFilePath: ['.env.production', '.env.development'],
       validationSchema,
     }),
-    WinstonModule.forRoot({}),
-    DatadogTraceModule.forRoot(),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
@@ -44,12 +43,14 @@ export function loadGlobalModules() {
       }),
       inject: [ConfigService],
     }),
+    // 100 requests per minute
     ThrottlerModule.forRoot({
       ttl: 60,
-      limit: 300,
+      limit: 100,
     }),
     CacheModule.register({
-      ttl: 60,
+      ttl: DEFAULT_CACHE_TTL_MS,
+      isGlobal: true,
     }),
   ];
 }
