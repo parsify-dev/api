@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { loadGlobalModules } from '../../shared/loadGlobalModules';
+import { loadGlobalModules } from '../../shared/load-global-modules';
 import { FeedbackController } from '../feedback.controller';
 import { CreateFeedbackDto } from '../dto/create-feedback.dto';
 import * as Postmark from 'postmark';

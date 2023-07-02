@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { HealthController } from '../health.controller';
 import { TerminusModule } from '@nestjs/terminus';
-import { loadGlobalModules } from '../../shared/loadGlobalModules';
+import { loadGlobalModules } from '../../shared/load-global-modules';
 
 describe('HealthController', () => {
   let controller: HealthController;

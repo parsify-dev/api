@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { loadGlobalModules } from '../../shared/loadGlobalModules';
+import { loadGlobalModules } from '../../shared/load-global-modules';
 import { StatusController } from '../status.controller';
 import { LicensesModule } from '../../licenses/licenses.module';
 import { LicensesService } from '../../licenses/licenses.service';
