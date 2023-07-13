@@ -1,6 +1,15 @@
 Dockerfile
 .dockerignore
 .env.development
+.eslintrc.js
+.gitignore
+.prettierrc
+fly.toml
+license
+readme.md
 node_modules
 coverage
 dist
+.git
+.github
+infrastructure

@@ -3,7 +3,7 @@ import { Controller, Get } from '@nestjs/common';
 import { RatesService } from './rates.service';
 import { CacheTTL } from '@nestjs/cache-manager';
 
-const CACHE_TTL_MS = 1000 * 60 * 120; // 2 hours
+const CACHE_TTL_MS = 1000 * 60 * 180; // 3 hours
 
 @Controller('rates')
 export class RatesController {

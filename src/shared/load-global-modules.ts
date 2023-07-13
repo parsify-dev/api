@@ -2,6 +2,7 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { redisStore } from 'cache-manager-ioredis-yet';
 import * as Joi from 'joi';
 
 const DECIMAL_RANGE_0_TO_1_REGEXP = /^(?:0*(?:\.\d+)?|1(\.0*)?)$/;
@@ -13,6 +14,11 @@ const validationSchema = Joi.object({
     .default('development'),
 
   DATABASE_URL: Joi.string().required(),
+
+  REDIS_HOST: Joi.string().required(),
+  REDIS_PORT: Joi.number().default(6379),
+  REDIS_USERNAME: Joi.string(),
+  REDIS_PASSWORD: Joi.string(),
 
   DISK_THRESHOLD_PERCENT: Joi.string().regex(DECIMAL_RANGE_0_TO_1_REGEXP),
   MEMORY_THRESHOLD_MB: Joi.string().regex(/^\d+$/),
@@ -36,10 +42,11 @@ export function loadGlobalModules() {
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        url: configService.getOrThrow('DATABASE_URL'),
+        url: configService.getOrThrow<string>('DATABASE_URL'),
         type: 'postgres',
         autoLoadEntities: true,
-        synchronize: configService.getOrThrow('NODE_ENV') !== 'production',
+        synchronize:
+          configService.getOrThrow<string>('NODE_ENV') !== 'production',
       }),
       inject: [ConfigService],
     }),
@@ -48,9 +55,19 @@ export function loadGlobalModules() {
       ttl: 60,
       limit: 100,
     }),
-    CacheModule.register({
-      ttl: DEFAULT_CACHE_TTL_MS,
-      isGlobal: true,
+    CacheModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => ({
+        store: redisStore,
+        host: configService.getOrThrow<string>('REDIS_HOST'),
+        port: configService.getOrThrow<number>('REDIS_PORT'),
+        username: configService.get<string>('REDIS_USERNAME'),
+        password: configService.get<string>('REDIS_PASSWORD'),
+        family: 6,
+        ttl: DEFAULT_CACHE_TTL_MS,
+        isGlobal: true,
+      }),
+      inject: [ConfigService],
     }),
   ];
 }
