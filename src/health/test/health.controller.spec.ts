@@ -25,6 +25,9 @@ describe('HealthController', () => {
           "memory_heap": {
             "status": "up",
           },
+          "redis": {
+            "status": "up",
+          },
           "storage": {
             "status": "up",
           },
@@ -35,6 +38,9 @@ describe('HealthController', () => {
             "status": "up",
           },
           "memory_heap": {
+            "status": "up",
+          },
+          "redis": {
             "status": "up",
           },
           "storage": {
