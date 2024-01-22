@@ -6,15 +6,14 @@ import { LicensesService } from '../licenses.service';
 import { License } from '../entities/license.entity';
 import { HttpService } from '@nestjs/axios';
 import { LicensesController } from '../licenses.controller';
-import { createMock } from '@golevelup/ts-jest';
 import { WebhookResponseDto } from '../dto/webhook-response.dto';
 import { FastifyRequest } from 'fastify';
-import { RawBodyRequest } from '@nestjs/common';
 import { AxiosResponse } from 'axios';
 import { of } from 'rxjs';
 import { CustomerRelationshipResponseDto } from '../dto/customer-relationship-response.dto';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { produce } from 'immer';
+import { RawBodyRequest } from '@nestjs/common';
 
 vi.mock('../utils/validateSignature');
 
@@ -68,12 +67,13 @@ function getExampleOrderRelationshipResponse(subTotal = 3000) {
 
 let createLicenseMock: SpyInstance<[payload: License], void>;
 
-const mockRequestObject = createMock<RawBodyRequest<FastifyRequest>>({
+// @ts-expect-error No time to properly type this
+const mockRequestObject: RawBodyRequest<FastifyRequest> = {
   headers: {
     'x-signature': 'a-random-string',
   },
   rawBody: Buffer.from(''),
-});
+};
 
 beforeAll(() => {
   createLicenseMock = vi.spyOn(LicensesService.prototype, 'create');
@@ -169,7 +169,9 @@ describe('LicensesController', () => {
           draft.data.relationships.order.links.related = 'error';
         }),
       ),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`"something went wrong"`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[Error: something went wrong]`,
+    );
   });
 
   it('catches request errors when fetching the customer relationship', async () => {
@@ -180,6 +182,8 @@ describe('LicensesController', () => {
           draft.data.relationships.customer.links.related = 'error';
         }),
       ),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`"something went wrong"`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[Error: something went wrong]`,
+    );
   });
 });

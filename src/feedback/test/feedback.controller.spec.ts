@@ -62,6 +62,8 @@ Hello, world!
 
     await expect(
       controller.create(EXAMPLE_MESSAGE),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`"error"`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[BadGatewayException: error]`,
+    );
   });
 });
