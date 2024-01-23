@@ -6,7 +6,6 @@ import {
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import helmet from '@fastify/helmet';
-import metrics from 'fastify-metrics';
 import { join } from 'path';
 
 export async function bootstrap() {
@@ -27,8 +26,6 @@ export async function bootstrap() {
 
   // @ts-expect-error Unknown type error
   await app.register(helmet);
-  // @ts-expect-error Unknown type error
-  await app.register(metrics, { endpoint: '/api/metrics' });
 
   await app.listen(3000, '0.0.0.0');
 }
