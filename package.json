@@ -31,6 +31,7 @@
     "@nestjs/terminus": "^10.2.0",
     "@nestjs/throttler": "^5.1.1",
     "@nestjs/typeorm": "^10.0.1",
+    "@willsoto/nestjs-prometheus": "^6.0.0",
     "axios": "^1.6.5",
     "cache-manager": "^5.4.0",
     "cache-manager-ioredis-yet": "^1.2.2",
