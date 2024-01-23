@@ -32,25 +32,6 @@ This project is written fully in [TypeScript](https://www.typescriptlang.org/).
 | [SWC](https://docs.nestjs.com/recipes/swc)           | Alternative, faster compiler.                                                                                     |
 | [Vitest](https://docs.nestjs.com/recipes/swc#vitest) | Fast unit test framework, powered by [Vite](https://vitejs.dev/).                                                 |
 
-## Infrastructure
-
-The entire server infrastructure is hosted on [Fly](https://fly.io/). We chose this PaaS provider due to their excellent [architecture](https://fly.io/docs/reference/architecture/) and [security](https://fly.io/docs/about/healthcare/), as well as [good pricing](https://fly.io/docs/about/pricing/). All of our machines are hosted in Warsaw, Poland (see https://fly.io/docs/reference/regions/).
-
-We use [HashiCorp's Terraform](https://www.terraform.io/) to manage everything¹ in code, with [Terraform Cloud](https://www.hashicorp.com/products/terraform) acting as a [remote state storage](https://developer.hashicorp.com/terraform/language/state/remote).
-
-Most of the parts are deployed as [Docker](https://www.docker.com/) images for maximum compatibility.
-
-We currently operate one, semi-managed² PostgreSQL database — it is not exposed to the internet.
-
-As for the supporting services, we currently self-host our [Umami Analytics](https://umami.is/) instance, as well as [Uptime Kuma](https://uptime.kuma.pet/) — a monitoring tool (publicly available at https://parsifystatus.com). We also utilize [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/) for metrics collection and visualization; these tools are [managed by Fly itself](https://fly.io/docs/reference/metrics/).
-
-We rely on a few third-party services too:
-- [LemonSqueezy](https://www.lemonsqueezy.com/) — for handling purchases;
-- [Postmark](https://postmarkapp.com/) — for sending emails;
-
-¹Unfortunately, due to the fact that [Fly's official Terraform provider]() does not yet support all the platform features, some of the parts are being managed via [Fly CLI](https://fly.io/docs/flyctl/). Take a look at the files inside the `./infrastructure/production` directory and read through the commented parts for more details. Once the missing features land in the provider, we will migrate everything to Terraform.\
-²See https://fly.io/docs/postgres/getting-started/what-you-should-know/.
-
 ## License
 
 Parsify API is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
