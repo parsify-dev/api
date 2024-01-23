@@ -3,7 +3,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { redisStore } from 'cache-manager-ioredis-yet';
-import { PrometheusModule } from '@willsoto/nestjs-prometheus';
 import * as Joi from 'joi';
 
 const DECIMAL_RANGE_0_TO_1_REGEXP = /^(?:0*(?:\.\d+)?|1(\.0*)?)$/;
@@ -34,7 +33,6 @@ const validationSchema = Joi.object({
 
 export function loadGlobalModules() {
   return [
-    PrometheusModule.register(),
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
