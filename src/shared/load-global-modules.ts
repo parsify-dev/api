@@ -65,7 +65,6 @@ export function loadGlobalModules() {
         port: configService.getOrThrow<number>('REDIS_PORT'),
         username: configService.get<string>('REDIS_USERNAME'),
         password: configService.get<string>('REDIS_PASSWORD'),
-        family: 6,
         ttl: DEFAULT_CACHE_TTL_MS,
         isGlobal: true,
       }),
