@@ -1,15 +1,27 @@
-FROM node:lts-alpine
-WORKDIR /usr/src/app
+FROM node:20-alpine AS base
 
-COPY package.json pnpm-lock.yaml ./
+RUN apk update && \
+		apk add --no-cache libc6-compat python3 make g++ && \
+		corepack enable
 
-RUN corepack enable && \
-		corepack prepare pnpm@latest --activate && \
-		pnpm i --frozen-lockfile
 
-COPY . .
+FROM base AS build
 
-RUN pnpm build
+COPY src ./src/
+COPY package.json pnpm-lock.yaml nest-cli.json tsconfig.json tsconfig.build.json ./
+RUN pnpm install --frozen-lockfile && \
+		pnpm build && \
+		pnpm prune --prod
 
-USER node
-CMD [ "node", "dist/main.js" ]
+
+FROM gcr.io/distroless/nodejs20-debian12
+
+ENV TZ="Europe/Warsaw"
+
+COPY --from=build package.json ./dist/
+COPY --from=build dist ./dist/
+COPY --from=build node_modules ./dist/node_modules/
+
+WORKDIR /dist
+
+CMD ["main.js"]
